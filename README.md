@@ -38,5 +38,4 @@
 - Si es la primera ejecución, usa `crear_admin.php` para generar el primer usuario y **borra el archivo después**.
 
 ---
-*Proyecto integrador desarrollado por alumnos del COBAO Plantel 11 Ejutla - TIC's Quinto Semestre 2026-B.*
-🤖 Generado con [Claude Code](https://claude.com)
+*Proyecto integrador desarrollado por alumnos del COBAO Plantel 11 Ejutla - TIC's Quinto Semestre 2026-B.
