@@ -1,0 +1,101 @@
+/*
+ * estilos.css - Estilos de AquaReport según la guía de marca (Montserrat, azul profundo y aqua)
+ * Proyecto: Sistema Web AquaReport - PAEC (COBAO Plantel 11 Ejutla) · TIC's 5.º semestre 2026-B
+ * Autores: Jordan Pacheco García, Oliver Martínez López, Francisco Río Rodríguez,
+ *          Santiago Neftalí Vázquez Aquino, Lisbeth Jazmín Cruz Santiago, Mauro Alejandro Cruz Carmona
+ * Fecha: 12/11/2026
+ */
+/* Guía de marca AquaReport: azul profundo #102A43, turquesa #087E8B (interactivo),
+   aqua #42C6C5 (detalles), amarillo #F0B44D (alertas), gris claro #F4F8FA, blanco. */
+:root {
+    --azul: #102A43; --azul-2: #17385a; --turquesa: #087E8B; --aqua: #42C6C5;
+    --amarillo: #F0B44D; --gris: #F4F8FA; --borde: rgba(66, 198, 197, .28);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', 'Segoe UI', Tahoma, sans-serif; font-size: 16px; line-height: 1.6;
+       background: radial-gradient(circle at 80% -10%, #1d4466 0, var(--azul) 55%) fixed; color: #fff; min-height: 100vh;
+       display: flex; flex-direction: column; }
+main { flex: 1; }
+h1 { font-size: 36px; font-weight: 700; line-height: 1.15; }
+h2 { font-size: 24px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 500; }
+small, .small { font-size: 14px; }
+a { color: var(--aqua); }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+
+/* Barra de navegación */
+.barra { background: rgba(8, 24, 40, .85); border-bottom: 1px solid var(--borde); backdrop-filter: blur(6px); }
+.marca { font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: .5rem; color: #fff; }
+.marca span { color: var(--aqua); }
+.barra .nav-link { color: #fff; font-weight: 500; padding: .6rem 1rem; border-radius: 999px; }
+.barra .nav-link:hover { color: var(--aqua); }
+.barra .nav-admin { font-size: 14px; opacity: .8; }
+
+/* Botones: 44px de alto mínimo para tocar cómodamente en el celular */
+.btn { font-weight: 600; border-radius: 999px; min-height: 44px; padding: .6rem 1.4rem; display: inline-flex;
+       align-items: center; justify-content: center; gap: .5rem; }
+.btn-primario { background: var(--turquesa); color: #fff; border: 2px solid var(--turquesa); }
+.btn-primario:hover { background: var(--aqua); border-color: var(--aqua); color: var(--azul); }
+.btn-secundario { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .8); }
+.btn-secundario:hover { background: #fff; color: var(--azul); }
+.btn-alerta { background: var(--amarillo); color: var(--azul); border: 2px solid var(--amarillo); }
+.btn-alerta:hover { background: #f5c777; color: var(--azul); }
+
+/* Portada */
+.hero { position: relative; overflow: hidden; border: 1px solid var(--borde); border-radius: 1.5rem;
+        padding: 3rem 1.5rem 7rem; background: linear-gradient(135deg, rgba(8,126,139,.25), rgba(16,42,67,.2)); }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
+               background: url(../img/ola.svg) center/cover no-repeat; }
+.hero h1 { font-size: 48px; }
+.acento { color: var(--aqua); }
+.hero .lead { max-width: 28rem; font-size: 18px; }
+.hero-gota { position: absolute; right: 8%; top: 18%; width: 150px; opacity: .9; }
+
+/* Tarjetas */
+.tarjeta { background: rgba(255, 255, 255, .05); border: 1px solid var(--borde); border-radius: 1.25rem; padding: 1.5rem;
+           height: 100%; color: #fff; text-decoration: none; display: block; }
+a.tarjeta:hover { border-color: var(--aqua); background: rgba(66, 198, 197, .1); }
+.tarjeta svg { width: 42px; height: 42px; color: var(--aqua); margin-bottom: .75rem; }
+.tarjeta p { margin-bottom: 0; color: #d9e6f2; }
+.panel { background: rgba(255, 255, 255, .05); border: 1px solid var(--borde); border-radius: 1.25rem; padding: 1.5rem; }
+
+/* Formularios */
+.form-label { font-weight: 500; }
+.form-control, .form-select { background-color: rgba(255, 255, 255, .07); border: 1px solid var(--borde); color: #fff;
+                              min-height: 46px; font-size: 16px; /* 16px evita el zoom automático en iPhone */ }
+.form-control:focus, .form-select:focus { background-color: rgba(255, 255, 255, .1); border-color: var(--aqua); color: #fff;
+                                          box-shadow: 0 0 0 .2rem rgba(66, 198, 197, .25); }
+.form-select option { color: #102A43; }
+.honeypot { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+/* Avisos */
+.alert { border-radius: .9rem; }
+.alert-success { background: rgba(43, 138, 62, .25); border: 1px solid #51cf66; color: #fff; }
+.alert-danger { background: rgba(201, 42, 42, .25); border: 1px solid #ff8787; color: #fff; }
+
+/* Tabla de administración */
+.etiqueta { display: inline-block; border-radius: 999px; padding: .1rem .75rem; font-size: 14px; font-weight: 600; }
+.etiqueta-fuga { background: var(--amarillo); color: var(--azul); }
+.etiqueta-propuesta { background: var(--aqua); color: var(--azul); }
+.tabla-admin { --bs-table-bg: transparent; --bs-table-color: #fff; --bs-table-border-color: var(--borde); }
+.tabla-admin thead th { color: var(--aqua); font-weight: 600; }
+
+/* Celular: cada fila de la tabla se convierte en una tarjeta */
+@media (max-width: 767.98px) {
+    h1, .hero h1 { font-size: 30px; }
+    .hero { padding: 2rem 1.25rem 6rem; }
+    .hero-gota { display: none; }
+    .hero .btn { width: 100%; margin: .25rem 0 !important; }
+    .tabla-admin thead { display: none; }
+    .tabla-admin, .tabla-admin tbody, .tabla-admin tr, .tabla-admin td { display: block; width: 100%; }
+    .tabla-admin tr { background: rgba(255,255,255,.05); border: 1px solid var(--borde); border-radius: 1rem;
+                      margin-bottom: 1rem; padding: .5rem 1rem; }
+    .tabla-admin td { border: 0; padding: .45rem 0; }
+    .tabla-admin td::before { content: attr(data-label); display: block; font-size: 14px; font-weight: 600; color: var(--aqua); }
+    .tabla-admin td.acciones { display: flex; gap: .5rem; }
+    .tabla-admin td.acciones::before { display: none; }
+    .tabla-admin td.acciones .btn, .tabla-admin td.acciones form { flex: 1; }
+    .tabla-admin td.acciones form .btn { width: 100%; }
+}
+.pie { border-top: 1px solid var(--borde); padding: 1.5rem 0; color: #cfe0ee; margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
