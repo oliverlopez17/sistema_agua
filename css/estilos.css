@@ -1,0 +1,438 @@
+/* ==========================================================================
+   Tema Oscuro Minimalista — AquaReport
+   ========================================================================== */
+
+:root {
+    --bg-main: #121212;
+    --bg-card: #1e1e1e;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1aa;
+    --border-subtle: #27272a;
+    --accent-blue: #0a84ff;
+    --accent-green: #30d158;
+    --accent-yellow: #ffd60a;
+    --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.6);
+    --radius-lg: 1.5rem;
+    --radius-full: 9999px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+/* --- Barra de Navegación --- */
+.barra {
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0.75rem 0;
+}
+
+.marca {
+    font-weight: 700;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary) !important;
+}
+
+.marca span {
+    color: var(--accent-blue);
+}
+
+.barra .nav-link {
+    color: var(--text-primary) !important;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-full);
+    transition: background-color 0.2s ease;
+}
+
+.barra .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.barra .nav-admin {
+    color: var(--text-secondary) !important;
+}
+
+/* --- Botones --- */
+.btn {
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    min-height: 44px;
+    padding: 0.6rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    font-size: 15px;
+    border: none;
+}
+
+.btn-primario {
+    background: var(--accent-blue);
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background: #0077ed;
+    color: #ffffff;
+}
+
+.btn-secundario {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+}
+
+.btn-secundario:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.btn-alerta {
+    background: var(--accent-green);
+    color: #121212;
+    font-weight: 600;
+}
+
+.btn-alerta:hover {
+    background: #28b84b;
+    color: #121212;
+}
+
+/* --- Portada (Hero) --- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 4rem 2rem;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-subtle);
+    margin-top: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.acento {
+    color: var(--accent-blue);
+}
+
+.hero .lead {
+    max-width: 32rem;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.hero-gota {
+    position: absolute;
+    right: 8%;
+    top: 15%;
+    width: 200px;
+    opacity: 0.9;
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* --- Tarjetas y Paneles --- */
+.tarjeta {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    height: 100%;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: block;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+a.tarjeta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+}
+
+.tarjeta svg {
+    width: 36px;
+    height: 36px;
+    color: var(--accent-blue);
+    margin-bottom: 1rem;
+}
+
+.tarjeta h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta p {
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-subtle);
+    color: var(--text-primary);
+}
+
+/* --- Formularios --- */
+.form-label {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+    background-color: #161618 !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 0.75rem !important;
+    color: var(--text-primary) !important;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    font-size: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #1c1c1e !important;
+    border-color: var(--accent-blue) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.2) !important;
+}
+
+.form-select option {
+    color: var(--text-primary);
+    background-color: #1e1e1e;
+}
+
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    overflow: hidden;
+}
+
+/* --- Avisos --- */
+.alert {
+    border-radius: 1rem;
+    border: none;
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+}
+
+.alert-success {
+    background: rgba(48, 209, 88, 0.15);
+    color: #75fb9c;
+}
+
+.alert-danger {
+    background: rgba(255, 69, 58, 0.15);
+    color: #ff9490;
+}
+
+/* --- Tabla de administración --- */
+.etiqueta {
+    display: inline-block;
+    border-radius: var(--radius-full);
+    padding: 0.25rem 0.85rem;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.etiqueta-fuga {
+    background: rgba(255, 159, 10, 0.2);
+    color: #ffb340;
+}
+
+.etiqueta-propuesta {
+    background: rgba(10, 132, 255, 0.2);
+    color: #5ac8fa;
+}
+
+.etiqueta-pendiente {
+    background: rgba(255, 69, 58, 0.2);
+    color: #ff9490;
+}
+
+.etiqueta-atendido {
+    background: rgba(48, 209, 88, 0.2);
+    color: #75fb9c;
+}
+
+.tabla-admin {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+}
+
+.tabla-admin thead th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom-width: 1px;
+}
+
+.tabla-admin tbody td {
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+}
+
+/* --- Celular: Tarjetas adaptativas --- */
+@media (max-width: 767.98px) {
+    h1, .hero h1 {
+        font-size: 2.25rem;
+    }
+    .hero {
+        padding: 2.5rem 1.25rem;
+    }
+    .hero-gota {
+        display: none;
+    }
+    .hero .btn {
+        width: 100%;
+        margin: 0.25rem 0 !important;
+    }
+    .tabla-admin thead {
+        display: none;
+    }
+    .tabla-admin, .tabla-admin tbody, .tabla-admin tr, .tabla-admin td {
+        display: block;
+        width: 100%;
+    }
+    .tabla-admin tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 1rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        box-shadow: var(--shadow-subtle);
+    }
+    .tabla-admin td {
+        border: 0;
+        padding: 0.4rem 0;
+    }
+    .tabla-admin td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.1rem;
+    }
+    .tabla-admin td.acciones {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-subtle);
+    }
+    .tabla-admin td.acciones::before {
+        display: none;
+    }
+    .tabla-admin td.acciones .btn, .tabla-admin td.acciones form {
+        flex: 1;
+    }
+    .tabla-admin td.acciones form .btn {
+        width: 100%;
+    }
+}
+
+/* --- Pie de página --- */
+.pie {
+    border-top: 1px solid var(--border-subtle);
+    padding: 2.5rem 0;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    margin-top: 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        transition: none !important;
+    }
+}
