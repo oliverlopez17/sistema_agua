@@ -44,11 +44,6 @@ require 'inc/cabecera.php';
             </select></div>
         <div class="mb-3"><label class="form-label" for="ubicacion">Ubicación</label>
             <input type="text" class="form-control" name="ubicacion" id="ubicacion" maxlength="150" value="<?php echo e($row['ubicacion']); ?>" required></div>
-        <div class="mb-3"><label class="form-label" for="estado">Estado</label>
-            <select class="form-select" name="estado" id="estado">
-                <option value="pendiente" <?php echo ($row['estado'] ?? 'pendiente') === 'pendiente' ? 'selected' : ''; ?>>Pendiente</option>
-                <option value="atendido" <?php echo ($row['estado'] ?? '') === 'atendido' ? 'selected' : ''; ?>>Atendido</option>
-            </select></div>
         <div class="mb-3"><label class="form-label" for="comentario">Comentario</label>
             <textarea class="form-control" name="comentario" id="comentario" rows="4" required><?php echo e($row['detalle']); ?></textarea></div>
         <button type="submit" class="btn btn-primario">Actualizar</button>

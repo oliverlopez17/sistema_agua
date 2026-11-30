@@ -26,10 +26,9 @@ $id          = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' 
 $nombre      = trim($_POST['nombre'] ?? '');
 $tipo_accion = trim($_POST['tipo'] ?? '');
 $ubicacion   = trim($_POST['ubicacion'] ?? '');
-$estado      = trim($_POST['estado'] ?? 'pendiente');
 $detalle     = trim($_POST['comentario'] ?? '');
 
-if ($id === false || $id === null || $nombre === '' || $tipo_accion === '' || $ubicacion === '' || $estado === '' || $detalle === '') {
+if ($id === false || $id === null || $nombre === '' || $tipo_accion === '' || $ubicacion === '' || $detalle === '') {
     die("Error: Todos los campos son obligatorios.");
 }
 
@@ -42,18 +41,14 @@ if (!in_array($tipo_accion, $tipos_permitidos, true)) {
     die("Error: Tipo de acción no válido.");
 }
 
-if (!in_array($estado, ['pendiente', 'atendido'], true)) {
-    die("Error: Estado no válido.");
-}
-
 try {
     // El WHERE id = ? es indispensable: sin él se modificarían TODOS los registros.
     // La fecha no se toca para conservar cuándo se hizo el reporte original.
     $sql = "UPDATE reportes_agua
-            SET nombre = ?, tipo_accion = ?, ubicacion = ?, estado = ?, detalle = ?
+            SET nombre = ?, tipo_accion = ?, ubicacion = ?, detalle = ?
             WHERE id = ?";
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$nombre, $tipo_accion, $ubicacion, $estado, $detalle, $id]);
+    $stmt->execute([$nombre, $tipo_accion, $ubicacion, $detalle, $id]);
 
     header("Location: tabla.php?msg=actualizado");
     exit;

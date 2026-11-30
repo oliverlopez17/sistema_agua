@@ -1,13 +1,3 @@
-# Entorno y credenciales
-.env
-.env.local
-*.log
-
-# Archivos del sistema operativo
 .DS_Store
 Thumbs.db
-
-# Configuración del IDE y herramientas locales
-.vscode/
-.impeccable/
-.claude/
+*.log
